@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="SRH cricket team crest">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E86317"/><stop offset="1" stop-color="#A8430A"/></linearGradient></defs>
+  <path d="M48 6C34 10 17 12 14 15v34c0 19 15 33 34 41 19-8 34-22 34-41V15C79 12 62 10 48 6z" fill="url(#g)" stroke="rgba(255,255,255,.32)" stroke-width="2"/>
+  <path d="M48 12C37 15 22 17 20 19v30c0 16 12 28 28 35 16-7 28-19 28-35V19C74 17 59 15 48 12z" fill="none" stroke="#121212" stroke-opacity=".7" stroke-width="1.5"/>
+  <polygon points="48.0,18.0 51.1,25.7 59.4,26.3 53.0,31.6 55.1,39.7 48.0,35.3 40.9,39.7 43.0,31.6 36.6,26.3 44.9,25.7" fill="#FFC72C"/>
+  <text x="48" y="73" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" letter-spacing="1.2" fill="#FFFFFF">SRH</text>
+  <text x="48" y="83" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="6" font-weight="700" letter-spacing="1.6" fill="#121212" opacity=".9">CRICKET</text>
+</svg>

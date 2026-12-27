@@ -1,0 +1,152 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    --kb-ink: #050604;
+    --kb-surface: #0a0c09;
+    --kb-panel: #0d0f0b;
+    --kb-line: #24271f;
+    --kb-lime: #b5ff35;
+    --kb-muted: #8a8f82;
+
+    --kb-gutter: clamp(0.875rem, 2vw, 2rem);
+
+    /* Application typography */
+    --font-body: 'Manrope', sans-serif;
+    --font-heading: 'Barlow Condensed', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-ink text-slate-100 antialiased;
+    font-family: var(--font-body);
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  /* Headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  /* Form elements inherit global typography */
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  /* Monospaced elements */
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(181, 255, 53, 0.18) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(181, 255, 53, 0.18);
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(181, 255, 53, 0.32);
+  }
+}
+
+@layer components {
+  .kb-shell {
+    @apply w-full min-h-screen bg-ink;
+  }
+
+  .kb-gutter {
+    padding-inline: var(--kb-gutter);
+  }
+
+  .kb-card {
+    @apply min-w-0 rounded-md border border-line bg-panel shadow-card;
+  }
+
+  .kb-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] bg-lime-400 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-ink transition hover:bg-lime-300 focus:outline-none focus:ring-1 focus:ring-lime-400 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .kb-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] border border-line bg-transparent px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-200 transition hover:border-lime-400/50 hover:text-lime-300 focus:outline-none focus:ring-1 focus:ring-lime-400 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .kb-input {
+    @apply w-full rounded-[3px] border border-line bg-surface px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-lime-400 focus:outline-none focus:ring-1 focus:ring-lime-400;
+  }
+
+  .kb-panel-header {
+    @apply flex items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5;
+  }
+
+  .kb-heading {
+    @apply font-display font-extrabold uppercase tracking-[0.01em] text-white;
+  }
+}
+
+/* New ball animation */
+.kb-new-ball {
+  animation: kb-new-ball 0.5s ease-out;
+}
+
+@keyframes kb-new-ball {
+  from {
+    opacity: 0.2;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Keyboard accessibility */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #b5ff35;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
